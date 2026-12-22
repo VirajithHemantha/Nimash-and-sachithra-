@@ -1,0 +1,35 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 190">
+  <defs>
+    <linearGradient id="foil" x2="1" y2=".55">
+      <stop stop-color="#af7339"/><stop offset=".28" stop-color="#fff0b4"/>
+      <stop offset=".55" stop-color="#dba25d"/><stop offset=".8" stop-color="#fff1b7"/><stop offset="1" stop-color="#bd843e"/>
+    </linearGradient>
+    <radialGradient id="silk"><stop stop-color="#963b45"/><stop offset="1" stop-color="#561327"/></radialGradient>
+    <g id="sprig" fill="#edc584">
+      <path d="M76 156Q14 142 14 77" fill="none" stroke="#f0c781" stroke-width="1.8"/>
+      <path d="M15 96Q6 83 15 69Q22 82 15 96M18 107Q14 94 25 86Q26 98 18 107M25 124Q15 113 9 103Q22 105 25 124M32 132Q24 115 30 107Q39 117 32 132M44 142Q23 142 18 130Q33 130 44 142M54 148Q38 142 40 127Q52 131 54 148M64 152Q45 146 36 155Q52 162 64 152"/>
+      <circle cx="13" cy="99" r="2.3"/><circle cx="31" cy="147" r="2.4"/>
+    </g>
+    <g id="bud" fill="none" stroke="#ecc47b" stroke-width="1.8">
+      <path d="M9 44Q12 12 44 9M12 30Q7 8 30 12Q25 25 12 30Z"/>
+      <path d="M11 52Q24 24 52 11Q39 27 11 52Z"/>
+      <circle cx="21" cy="19" r="2" fill="#ffedb4"/>
+    </g>
+  </defs>
+  <path fill="url(#silk)" d="M0 0H160V190H0Z"/>
+  <g fill="none" stroke="url(#foil)">
+    <rect x="4" y="4" width="152" height="182" stroke-width="2"/>
+    <ellipse cx="80" cy="83" rx="54" ry="64" stroke-width="2"/>
+    <ellipse cx="80" cy="83" rx="49" ry="59" stroke-dasharray="2 4" stroke-width="1.6"/>
+  </g>
+  <use href="#bud"/><use href="#bud" transform="translate(160) scale(-1 1)"/>
+  <use href="#sprig"/><use href="#sprig" transform="translate(160) scale(-1 1)"/>
+  <path fill="#ffe6a2" d="M80 7 87 18 80 29 73 18ZM80 144 85 152 80 160 75 152Z"/>
+  <g fill="url(#foil)">
+    <path d="M43 68C29 51 56 41 78 48S116 58 114 41C128 63 100 66 76 56S38 55 43 68Z"/>
+    <path d="M74 52C65 80 66 115 44 112Q36 110 41 101Q41 109 48 106C58 101 59 75 64 52Z"/>
+    <path d="M87 70 97 68 81 121 67 124Q77 112 87 70Z"/>
+    <path d="M72 88C68 64 126 55 117 82Q113 96 91 97C107 101 100 125 124 115Q105 135 96 114Q91 97 83 97L84 94C115 93 116 60 91 72Q76 77 72 88Z"/>
+  </g>
+  <text x="80" y="179" text-anchor="middle" fill="#ffebb5" font-family="Georgia,serif" font-size="21" letter-spacing="1">19 · XI · 26</text>
+</svg>

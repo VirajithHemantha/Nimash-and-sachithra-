@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 86">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ffe1dc"/><stop offset="1" stop-color="#fff2cd"/>
+    </linearGradient>
+    <g id="bird" stroke="#8a4c39" stroke-linejoin="round" stroke-width="1.6">
+      <path d="M23 53 7 65q7 5 21-1" fill="currentColor"/>
+      <path d="m44 38 7 4-7 4" fill="#e5962e"/>
+      <path d="M14 54q5-2 5-14c0-21 27-21 27-1v14C46 72 17 73 14 54Z" fill="#fffdf3"/>
+      <path d="M32 52Q26 44 13 50q1 17 19 8" fill="currentColor"/>
+      <path d="M32 38q3 5 7 0" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+      <ellipse cx="31" cy="44" rx="4" ry="2.5" fill="#ffad9c" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="100" height="86" rx="3" fill="url(#sky)"/>
+  <path d="M7 70Q50 63 93 70" stroke="#945835" fill="none" stroke-width="3" stroke-linecap="round"/>
+  <path d="M18 71Q6 70 5 78q11 1 13-7M82 71q12-1 13 7-11 1-13-7" fill="#97814a"/>
+  <use href="#bird" color="#f6a9ab"/>
+  <use href="#bird" color="#eac080" transform="translate(100) scale(-1 1)"/>
+  <path d="M50 28 39 18C31 8 45 3 50 12 55 3 69 8 61 18Z" fill="#b63250"/>
+  <path d="M18 9l2 7 6 2-6 2-2 7-2-7-6-2 6-2zm64 0 2 7 6 2-6 2-2 7-2-7-6-2 6-2z" fill="#c38a39"/>
+</svg>
