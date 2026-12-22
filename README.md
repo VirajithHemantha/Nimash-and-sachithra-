@@ -19,9 +19,9 @@ npm run dev
 2. Replace everything in `Code.gs` with `google-apps-script/code.gs` and save.
 3. Select the `setup` function, click **Run** and allow access. The `RSVP` and `Wishes` tabs appear with headers.
 4. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**.
-5. Put the URL ending in `/exec` into `WEB_APP_URL` in `src/googleSheets.ts`, or set it as `VITE_GOOGLE_SCRIPT_URL` in the hosting environment, and redeploy the site.
+5. Put the URL ending in `/exec` into `GOOGLE_SCRIPT_URL` in `src/googleSheets.ts` and redeploy the site.
 
-Until step 5 is done, both forms tell guests that their answer could not be sent.
+After editing the script, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
 
 Wishes are saved to the sheet only and are never displayed on the invitation.
 
