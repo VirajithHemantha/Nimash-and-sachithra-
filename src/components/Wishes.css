@@ -1,0 +1,26 @@
+.wedding-details .wishes {
+  background: #e7ebdf;
+  border-top: 1px solid #c8caaf;
+}
+.wishes-form {
+  display: grid;
+  gap: 1.3rem;
+  max-width: 520px;
+  margin: auto;
+  text-align: left;
+}
+.wishes-form label { display: grid; gap: .35rem; font-weight: 600; color: var(--pine) }
+.wishes-form :is(input, textarea) {
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 1px solid #a9ad8c;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #40271c;
+  font: 500 1.2rem/1.45 'Cormorant Garamond', Georgia, serif;
+  resize: vertical;
+}
+.wishes-form :is(input, textarea):focus { outline: 2px solid var(--pine); outline-offset: 1px }
+.wishes-form .rsvp-error { margin: 0 }
+.wedding-details .wishes-form .rsvp-send { margin-top: .3rem }
+.wishes-thanks { max-width: 30rem; margin: auto; font-size: 1.4rem; font-style: italic }

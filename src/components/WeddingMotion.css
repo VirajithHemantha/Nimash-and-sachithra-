@@ -1,0 +1,117 @@
+.clock-number { display: inline-block; font-weight: inherit }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wedding-details {
+    --settle: cubic-bezier(.18,.76,.22,1);
+    --lift: 32px;
+  }
+  .wedding-details .arrived h2 {
+    animation: ink-reveal 1.1s var(--settle) both;
+  }
+  .dial-section.arrived .dial {
+    animation: paper-rise .75s var(--settle) backwards;
+  }
+  .dial:nth-child(2) { --delay: .09s }
+  .dial:nth-child(3) { --delay: .18s }
+  .dial-section.arrived .dial { animation-delay: var(--delay,0s) }
+  .arrived .orrery svg { animation: wind-clock 1.65s var(--settle) backwards }
+  .arrived .clock-sky i { animation: starlight 5s ease-in-out infinite alternate }
+  .arrived .clock-number {
+    animation: tick-over .36s var(--settle);
+  }
+  .venue.arrived .arch-map {
+    animation: arch-open 1.15s var(--settle);
+  }
+  .arch-map :is(iframe, .map-cover) { animation: paper-rise .55s var(--settle) }
+  .map-cover img { transition: scale .8s var(--settle) }
+  .date-sheet.arrived .month {
+    transform-origin: top center;
+    animation: calendar-swing 1.1s var(--settle);
+  }
+  .arrived .month svg path {
+    stroke-dasharray: 80;
+    animation: draw-heart 1s .55s ease-in-out backwards;
+  }
+
+  .programme li.arrived::before {
+    transform-origin: top;
+    animation: thread-line .65s var(--settle);
+  }
+  .programme li.arrived i {
+    animation: stamp-in .48s var(--settle);
+  }
+  .programme li.arrived summary span, .programme details[open] p {
+    animation: paper-rise .55s var(--settle);
+    --lift: 10px;
+  }
+  .programme summary span svg { transition: transform .3s }
+  .album.arrived .prints { animation: paper-rise .8s var(--settle) }
+  .album.arrived .prints > span[aria-hidden=true] {
+    animation: fan-out .85s var(--settle);
+  }
+  .album.arrived .prints > span[aria-hidden=false] {
+    animation: turn-print .82s var(--settle);
+  }
+  .wedding-details :is(.wedding-link,button:not(.prints,.map-cover)) {
+    transition: translate .3s, background-color .3s, box-shadow .3s;
+  }
+  @media (hover:hover) {
+    .map-cover:hover img { scale: 1.05 }
+    .wedding-details :is(.wedding-link,button:not(.prints,.map-cover)):enabled:hover,
+    .wedding-details .wedding-link:hover {
+      translate: 0 -3px;
+      box-shadow: 0 6px 14px #28160624;
+    }
+  }
+  @media (max-width:760px) {
+    .wedding-details { --lift: 16px }
+  }
+}
+
+@keyframes ink-reveal {
+  from { clip-path: inset(-15% 100% -15% 0); opacity: .3 }
+  to { clip-path: inset(-15% 0 -15% 0); opacity: 1 }
+}
+@keyframes paper-rise {
+  from { translate: 0 var(--lift); opacity: 0 }
+}
+@keyframes wind-clock {
+  from { rotate: -150deg; scale: .72; opacity: .1 }
+}
+@keyframes tick-over {
+  from { transform: perspective(150px) rotateX(-70deg); opacity: .4 }
+}
+@keyframes arch-open {
+  from { clip-path: inset(100% -10% -10% -10% round 50% 50% 0 0) }
+  to { clip-path: inset(-10% -10% -10% -10% round 0) }
+}
+@keyframes calendar-swing {
+  from { transform: perspective(800px) rotateX(-55deg) rotate(-3deg); opacity: 0 }
+  60% { transform: perspective(800px) rotateX(9deg) rotate(3deg) }
+}
+@keyframes draw-heart {
+  from { stroke-dashoffset: 80; fill-opacity: 0 }
+  to { stroke-dashoffset: 0; fill-opacity: 1 }
+}
+@keyframes press-seal {
+  from { transform: translate(-50%,-50%) rotate(14deg) scale(1.65); opacity: 0 }
+  65% { transform: translate(-50%,-50%) rotate(-10deg) scale(.9) }
+}
+@keyframes thread-line { from { scale: 1 0 } }
+@keyframes stamp-in {
+  from { scale: .82; opacity: .4 }
+  60% { scale: 1.06 }
+}
+@keyframes fan-out {
+  from { transform: rotate(-5deg) translateX(-3%) }
+}
+@keyframes turn-print {
+  from { transform: rotate(8deg) translateX(4%); opacity: .5 }
+  45% { transform: perspective(900px) translateX(-10%) rotateY(23deg) rotate(-10deg) }
+}
+@keyframes crest-turn {
+  from { transform: perspective(480px) rotateY(-90deg); opacity: .2 }
+  65% { transform: perspective(480px) rotateY(12deg) }
+}
+
+@keyframes starlight { from { opacity: .14 } to { opacity: .92 } }

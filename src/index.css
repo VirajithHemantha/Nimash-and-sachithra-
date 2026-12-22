@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus+SC&family=Imperial+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Sinhala:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif Sinhala", "Playfair Display", serif;
+  --font-sans: "Noto Serif Sinhala", "Playfair Display", sans-serif;
+  --font-display: "Noto Serif Sinhala", "Playfair Display", serif;
+  --font-script: "Great Vibes", cursive;
+
+  --color-brand-gold: #555555;
+  --color-brand-gold-light: #AAAAAA;
+  --color-brand-gold-deep: #222222;
+  
+  --color-brand-primary: #000000; /* Steel Blue */
+  --color-brand-primary-light: #999999; /* Light Steel Blue */
+  --color-brand-primary-deep: #000000; /* Dark Steel Blue / Midnight Blue */
+  --color-brand-primary-muted: #666666; /* Cadet Blue (Muted Steel) */
+  
+  --color-brand-champagne: #F5F5F5; /* Light Blue-Ivory */
+  --color-brand-ivory: #FFFFFF; /* Soft Blue-Ivory */
+  --color-brand-pink: #000000; /* Accent Red */
+  --color-brand-white: #FFFFFF;
+  --color-brand-accent: #333333; /* Steel Blue Accent */
+  --color-brand-dark: #000000; /* Navy Blue */
+
+  /* Church Theme */
+  --color-church-primary: #8F9779;
+  --color-church-light: #C0C8AD;
+  --color-church-bg: #F4F6F0;
+  
+  /* Poruwa Theme */
+  --color-poruwa-primary: #D4AF37;
+  --color-poruwa-light: #F3E5AB;
+  --color-poruwa-bg: #FDFBF7;
+
+  /* Homecoming Theme */
+  --color-homecoming-primary: #800020;
+  --color-homecoming-light: #A34A58;
+  --color-homecoming-bg: #FAF5F6;
+
+  /* Oldmoney Theme for Story */
+  --color-oldmoney-cream: #FFFFFF;
+  --color-oldmoney-brown: #000000;
+  --color-oldmoney-olive: #000000;
+  --color-oldmoney-taupe: #666666;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-ivory text-stone-800 antialiased;
+    background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-gold-deep via-brand-gold to-brand-gold-deep;
+  }
+
+  .border-gold {
+    @apply border border-brand-gold/30;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #333333, #111111, #000000);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    inset -3px -3px 8px rgba(0, 0, 0, 0.3),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.sakura-petal {
+  pointer-events: none;
+  position: fixed;
+  z-index: 50;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-brand-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-primary-muted);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-primary);
+}

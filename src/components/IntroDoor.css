@@ -1,0 +1,80 @@
+/* Ivory gold door intro — photo: public/couple/ivory-door.webp (936×1681) */
+.door-gate {
+  position: absolute; inset: 0; z-index: 10;
+  overflow: hidden;
+  background: #f3e3cc;
+  --door: url('/couple/ivory-door.webp');
+}
+/* the whole photo, fitted to screen height and centred */
+.door-scene {
+  position: absolute;
+  top: 0; left: 50%;
+  height: 100dvh;
+  aspect-ratio: 936 / 1681;
+  min-width: 100vw;
+  translate: -50% 0;
+  perspective: 1600px;
+  transform-origin: 50% 60%;
+  transition: scale 2.6s cubic-bezier(.45,0,.2,1) .4s;
+}
+/* frame photo on its own layer so the doorway can be cut out when opening */
+.door-scene::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--door) center / 100% 100%;
+}
+/* doorway becomes a window onto the intro video playing behind */
+.is-open .door-scene::before {
+  -webkit-mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) 50% 79.8% / 65.8% 64.8% no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) 50% 79.8% / 65.8% 64.8% no-repeat;
+  mask-composite: exclude;
+}
+/* step through the doorway */
+.is-open .door-scene { scale: 1.35 }
+@media (min-aspect-ratio: 936/1681) { .door-scene { min-width: 0 } }
+
+/* light behind the doors */
+.door-glow, .door-leaf { position: absolute; top: 28.1%; height: 64.8% }
+.door-glow {
+  left: 17.1%; width: 65.8%;
+  background: radial-gradient(ellipse at 50% 55%, #fffbe8, #f6dc95 45%, #b97a35);
+  transition: opacity .25s;
+}
+.is-open .door-glow { opacity: 0 }
+.door-leaf {
+  width: 32.9%;
+  background-image: var(--door);
+  background-size: 304% 154.3%;
+  backface-visibility: hidden;
+  box-shadow: 0 0 0 #0000;
+  transition: box-shadow 2s;
+}
+.door-leaf.left { left: 17.1%; background-position: 25.5% 79.9%; transform-origin: left center }
+.door-leaf.right { left: 50%; background-position: 74.5% 79.9%; transform-origin: right center }
+.is-open .door-leaf { box-shadow: 0 0 40px #0008 }
+
+.door-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 5rem 1rem max(1.6rem, env(safe-area-inset-bottom));
+  text-align: center;
+  color: #fff1c7;
+  background: linear-gradient(transparent, #2a1306cc 45%, #1a0b03ee);
+  text-shadow: 0 2px 8px #000a;
+}
+.door-caption p { font: .7rem 'Marcellus SC', serif; letter-spacing: .35em; text-transform: uppercase; opacity: .9 }
+.door-caption h1 { font: 400 clamp(2.8rem, 12vw, 4.2rem)/1.15 'Imperial Script', cursive; margin: .2rem 0; color: #f6dc95 }
+.door-caption h1 em { font-style: normal; color: #e8b960 }
+.door-caption small { display: block; font: .8rem 'Marcellus SC', serif; letter-spacing: .3em }
+.door-open-btn {
+  margin-top: 1.2rem;
+  padding: .8rem 1.8rem;
+  background: #3f1f0fcc;
+  color: #f6dc95;
+  border: 1px solid #e8b960;
+  font: .72rem 'Marcellus SC', serif; letter-spacing: .25em; text-transform: uppercase;
+  backdrop-filter: blur(3px);
+  animation: door-pulse 2.4s ease-in-out infinite;
+}
+@keyframes door-pulse { 0%,100% { box-shadow: 0 0 14px #e8b96055 } 50% { box-shadow: 0 0 34px #e8b960aa } }
+@media (prefers-reduced-motion: reduce) { .door-open-btn { animation: none } }

@@ -1,0 +1,105 @@
+﻿.wedding-details .love-story {
+  padding: clamp(2.5rem,5vw,4rem) 0 0;
+  background: radial-gradient(ellipse at top,#fff9eb,#fce3cd 70%,#f9dbbe);
+  color: #5c301e;
+  border-block: 4px double #d1a264;
+}
+.love-story h2 { margin-bottom: .3rem }
+.love-story > p { font-size: 1.15rem; font-style: italic; margin-bottom: 1.6rem }
+.garden-path {
+  container-type: inline-size;
+  max-width: 680px;
+  margin: auto;
+  position: relative;
+  box-shadow: 0 0 55px #af64242b;
+  border-top: 2px solid #dbaf6b;
+}
+.garden-path > img { width: 100%; height: auto }
+.garden-chapter {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 24%;
+  transform: translate(-50%,-50%);
+  color: #702335;
+  font: 600 clamp(.92rem,4.35cqw,1.85rem)/1.04 'Cormorant Garamond', Georgia, serif;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px #fff9e9, 0 0 6px #fff4dc;
+}
+.garden-chapter:nth-of-type(1) { left: 13%; top: 16.5% }
+.garden-chapter:nth-of-type(2) { left: 74%; top: 41.5% }
+.garden-chapter:nth-of-type(3) { left: 28%; top: 86.5% }
+.garden-chapter span {
+  display: grid;
+  place-items: center;
+  width: clamp(38px,10cqw,62px);
+  margin-bottom: .2em;
+  filter: drop-shadow(0 3px 3px #80310038);
+}
+.garden-chapter svg, .garden-chapter b { grid-area: 1/1 }
+.garden-chapter svg { width: 100%; height: auto; color: #902e3d; stroke: #ffe5a8 }
+.garden-chapter b {
+  color: #fff3ce;
+  font: 400 clamp(.85rem,3.8cqw,1.4rem) var(--caps);
+  text-shadow: none;
+  margin-top: -.16em;
+}
+.garden-lights { position: absolute; inset: 0; pointer-events: none }
+.garden-lights i {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  background: radial-gradient(#fffdebdd, #ffcb5070 25%, transparent 70%);
+  mix-blend-mode: screen;
+  transform: translate(-50%,-50%);
+}
+.garden-lights i:nth-child(1) { left: 42%; top: 10% }
+.garden-lights i:nth-child(2) { left: 9.6%; top: 38.5%; animation-delay: -.8s }
+.garden-lights i:nth-child(3) { left: 56.5%; top: 44.5%; animation-delay: -1.4s }
+.garden-lights i:nth-child(4) { left: 37%; top: 71.5%; animation-delay: -.5s }
+.garden-lights i:nth-child(5) { left: 43%; top: 37%; animation-delay: -1s }
+.story-letter {
+  width: min(92vw, 480px);
+  max-height: 90dvh;
+  margin: auto;
+  background: #fff7e7;
+  color: #542e22;
+  border: 4px double #c39253;
+  border-radius: 1rem;
+  overscroll-behavior: contain;
+}
+.story-letter::backdrop { background: #321411aa; backdrop-filter: blur(6px) }
+.story-letter article img { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover }
+.story-letter small { margin: 1.4rem 0 .6rem; color: #87521d }
+.story-letter h3 { font: 400 clamp(2rem,8vw,2.9rem) var(--script); color: var(--wine) }
+.story-letter p { margin: .6rem 7% 1rem; font-size: 1.22rem; font-style: italic; line-height: 1.35; text-wrap: balance }
+.story-letter button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fffaed;
+  border: 1px solid #d1a264;
+  border-radius: 50%;
+}
+.story-letter .story-close { position: absolute; right: .65rem; top: .65rem; z-index: 1 }
+.story-letter nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5% 1rem;
+  font: clamp(1.2rem,5.5vw,1.8rem) var(--script);
+  color: var(--wine);
+}
+@media(min-width: 700px) {
+  .garden-path { border: 4px double #cf9951; border-radius: 48% 48% 1rem 1rem / 9% 9% 1rem 1rem; overflow: hidden }
+  .wedding-details .love-story { padding-bottom: 3rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .garden-lights i { animation: garden-glow 2s ease-in-out infinite alternate }
+  .garden-chapter span { transition: scale .35s }
+  .garden-chapter:is(:hover,:focus-visible) span { scale: 1.15 }
+  .story-letter[open] article { animation: garden-letter .45s ease-out }
+}
+@keyframes garden-glow { from { opacity: .25 } to { opacity: 1 } }
+@keyframes garden-letter { from { opacity: .25; translate: 0 10px } }

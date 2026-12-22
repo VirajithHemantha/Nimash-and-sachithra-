@@ -1,0 +1,299 @@
+.wedding-details {
+  background: linear-gradient(100deg, #f7ead4, #fffaf0 45%, #faf0df);
+  color: #442e21;
+  text-align: center;
+  font: 500 1.25rem/1.5 'Cormorant Garamond', Georgia, serif;
+  --color-brand-gold: #225740;
+}
+
+.wedding-details > section {
+  position: relative;
+  padding: clamp(3rem, 6vw, 5rem) 5%;
+}
+
+.wedding-details h2 {
+  font: 400 clamp(2.6rem, 8vw, 4rem)/1.15 'Pinyon Script', cursive;
+  color: #7a1f2b;
+  margin-bottom: 1.4rem;
+}
+
+
+.wedding-link, .wedding-details #rsvp button[type=submit] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: 1.5rem;
+  border-radius: 2rem;
+  background: #225740;
+  color: white;
+  padding: .85rem 1.6rem;
+  font: 400 .95rem 'Marcellus SC', serif;
+}
+
+.wedding-link:hover, .wedding-details #rsvp button[type=submit]:enabled:hover {
+  background: #7a1f2b;
+}
+
+.wedding-details #rsvp form {
+  text-align: left;
+  font-size: 1.1rem;
+}
+
+.wedding-details {
+  --wine: #7a1f2b;
+  --pine: #193f34;
+  --foil: #d4af6e;
+  --script: 'Pinyon Script', cursive;
+  --caps: 'Marcellus SC', Georgia, serif;
+}
+.wedding-details small {
+  display: block;
+  font: .83rem var(--caps);
+  letter-spacing: .18em;
+  margin-bottom: 1rem;
+}
+.wedding-details button { cursor: pointer }
+.wedding-details :disabled { cursor: default }
+.wedding-details .dial-section {
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 44%, #fffef9, #fff8ed 55%, #f6e3cc);
+  color: var(--wine);
+  --foil: #ac7834;
+  border-block: 4px double #d4af6e;
+  padding-block: clamp(2.5rem,5vw,4rem);
+}
+.clock-sky, .clock-sky::before, .clock-sky::after {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.clock-sky {
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent 17%, black 27% 63%, transparent 73%),
+    linear-gradient(to right, black, transparent 20% 80%, black);
+}
+.clock-sky::before, .clock-sky::after {
+  content: '';
+  top: 45%;
+  left: 50%;
+  width: max(130vw, 780px);
+  height: 53%;
+  border: 1px solid #bb843c44;
+  border-radius: 50%;
+  transform: translate(-50%,-50%) rotate(13deg);
+}
+.clock-sky::after { transform: translate(-50%,-50%) rotate(-13deg) }
+.clock-sky i {
+  position: absolute;
+  width: 2px;
+  aspect-ratio: 1;
+  background: #b88033;
+  box-shadow: 0 0 8px #ffd582;
+  border-radius: 50%;
+}
+.clock-sky i:nth-child(4n) {
+  width: 12px;
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+.dial-section h2 { color: var(--wine); margin: 0; font-size: clamp(2.3rem,9vw,4rem) }
+.orrery {
+  width: min(76vw, 320px);
+  margin: 1rem auto;
+  position: relative;
+  container-type: inline-size;
+  color: var(--foil);
+  background: radial-gradient(circle,#fffdf7 41%,#f6e3c5 63%,transparent 64%);
+}
+.orrery svg { width: 100%; display: block }
+.day-count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  color: var(--wine);
+}
+.day-count span:first-child { font-size: 30cqw; line-height: 1; font-weight: 400 }
+.day-count span.long-count { font-size: 20cqw }
+.day-count span:last-child, .dial-label, .dial-section time {
+  font: 400 clamp(.72rem,2.8vw,.85rem) var(--caps);
+  color: #79491d;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  padding-left: .18em;
+}
+.day-count span:last-child { font-size: 5cqw; margin-top: 2cqw }
+.dials {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  max-width: 410px;
+  margin: auto;
+}
+.dial { position: relative; display: grid; gap: .6rem }
+.dial + .dial::before {
+  content: '';
+  position: absolute;
+  top: 32%;
+  width: 5px;
+  height: 5px;
+  background: var(--foil);
+  transform: rotate(45deg);
+}
+.dial > span:first-child {
+  font-size: clamp(2.6rem,10vw,3.6rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  color: var(--wine);
+}
+.dial-section time {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.dial-section time::before, .dial-section time::after {
+  content: '';
+  width: min(14vw, 80px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--foil));
+}
+.dial-section time::after { rotate: 180deg }
+.venue, .date-sheet, .album {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3rem,8vw,9rem);
+}
+.arch-map {
+  width: min(84vw,600px);
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  border-radius: 50% 50% 4px 4px / 13% 13% 4px 4px;
+  border: 6px solid #fff9eb;
+  outline: 1px solid #ac8044;
+  outline-offset: 5px;
+  box-shadow: 0 20px 36px #683a161f;
+}
+.arch-map iframe { width: 100%; height: 100%; filter: sepia(.24) }
+.map-cover {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(#fff9eb,#e6c392);
+}
+.map-cover img { width: 100%; height: 100%; padding: 4% 2% 0; object-fit: contain; object-position: bottom }
+.map-cover span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .9rem;
+  background: var(--wine);
+  color: white;
+  font: 1rem var(--caps);
+}
+.date-sheet { background: #e7ebdf; border-block: 1px solid #c8caaf }
+.month, .prints > span {
+  background: #fffaf0;
+  box-shadow: 0 15px 35px #54361724;
+  color: #40271c;
+}
+.month {
+  width: min(85vw,350px);
+  padding: 1.5rem;
+  border-top: 9px solid var(--wine);
+  transform: rotate(2deg);
+}
+.month small { color: var(--wine); font-size: 1.1rem }
+.month b { font: .85rem var(--caps); color: #355644 }
+.month span { position: relative; line-height: 1.9 }
+.month svg {
+  position: absolute;
+  width: 115%;
+  height: 115%;
+  inset: -5% -7%;
+  color: var(--wine);
+  fill: #b0293b18;
+  transform: rotate(-10deg);
+}
+
+
+.programme ol { margin: 3rem auto 0; max-width: 650px }
+.programme summary {
+  display: grid;
+  grid-template-columns: 1fr 46px 1fr;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  padding-block: .8rem;
+  list-style: none;
+}
+.programme summary::-webkit-details-marker { display: none }
+.programme li { position: relative }
+.programme li::before {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 auto;
+  width: 1px;
+  background: var(--foil);
+  pointer-events: none;
+}
+.programme time { text-align: right; font: 1rem var(--caps); color: #31563e }
+.programme i, .album-controls button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--foil);
+  border-radius: 50%;
+  height: 46px;
+  width: 46px;
+  background: #fff8e9;
+  color: var(--wine);
+  position: relative;
+}
+.programme span { display: flex; align-items: center; text-align: left; gap: .5rem }
+.programme span svg { flex: none }
+.programme [open] span svg { transform: rotate(45deg) }
+.programme [open] i, .album-controls button:hover { background: var(--wine); color: white }
+.programme details p { margin-left: calc(50% + 39px); text-align: left; font-style: italic; padding-bottom: 1rem }
+.album {
+  background: radial-gradient(ellipse at 65%,#953848,#551222);
+  color: #fff1cf;
+}
+.album h2 { color: #ffe4af }
+.album-controls { display: flex; justify-content: center; align-items: center; gap: 1.5rem }
+.prints {
+  display: grid;
+  width: min(71vw,340px);
+  margin: 2rem 0;
+}
+.prints > span {
+  grid-area: 1/1;
+  padding: .8rem;
+  font: 2rem var(--script);
+  transform: rotate(8deg) translateX(4%);
+  transition: transform .6s ease;
+}
+.prints > span[aria-hidden=false] { z-index: 1; transform: rotate(-5deg) translateX(-3%) }
+.prints img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: contain;
+  background: radial-gradient(#fff8e6,#ecdaba);
+  margin-bottom: 1rem;
+}
+@media(max-width: 760px) {
+  .venue { flex-direction: column-reverse }
+  .date-sheet, .album { flex-direction: column }
+  .programme summary { grid-template-columns: 72px 46px 1fr; gap: 8px; font-size: 1.1rem }
+  .programme time { font-size: .84rem }
+  .programme li::before { left: 103px }
+  .programme details p { margin-left: 134px; font-size: 1.05rem }
+  .album { gap: 1rem }
+}
+@media(prefers-reduced-motion: reduce) {
+  .prints > span { transition: none }
+}
