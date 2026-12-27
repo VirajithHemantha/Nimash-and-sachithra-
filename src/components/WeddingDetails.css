@@ -185,8 +185,9 @@
   height: 100%;
   background: radial-gradient(#fff9eb,#e6c392);
 }
-.map-cover img { width: 100%; height: 100%; padding: 4% 2% 0; object-fit: contain; object-position: bottom }
+.map-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center }
 .map-cover span {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;

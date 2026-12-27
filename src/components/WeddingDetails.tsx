@@ -143,7 +143,7 @@ export function WeddingDetails() {
               src={mapEmbedUrl} />
           ) : (
             <button className="map-cover" onClick={() => setShowMap(true)}>
-              <img src="/venue-garden.svg" alt="Drawing of a garden pavilion between palm trees" loading="lazy" width="1240" height="600" />
+              <img src="/hotel.jpeg" alt="Front entrance and fountain of Lavenro Garden Hotel" loading="lazy" width="900" height="418" />
               <span><MapPin size={16} /> Explore the map</span>
             </button>
           )}
