@@ -3,10 +3,10 @@ import { motion } from 'motion/react';
 
 const galleryImages = [
   { id: 1, src: "/couple/standing.webp" },
-  { id: 2, src: "/couple/beach.webp" },
+  { id: 2, src: "/1.webp" },
   { id: 3, src: "/couple/mandap.webp" },
-  { id: 4, src: "/couple/picnic.webp" },
-  { id: 5, src: "/couple/rain.webp" },
+  { id: 4, src: "/b.webp" },
+  { id: 5, src: "/c.webp" },
   { id: 6, src: "/couple/seated.webp" },
 ];
 

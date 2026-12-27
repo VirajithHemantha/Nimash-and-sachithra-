@@ -281,8 +281,8 @@
 .prints > span[aria-hidden=false] { z-index: 1; transform: rotate(-5deg) translateX(-3%) }
 .prints img {
   width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: contain;
+  aspect-ratio: 2/3;
+  object-fit: cover;
   background: radial-gradient(#fff8e6,#ecdaba);
   margin-bottom: 1rem;
 }

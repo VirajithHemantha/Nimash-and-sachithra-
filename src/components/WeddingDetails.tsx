@@ -94,9 +94,9 @@ function WeddingClock() {
 function Album() {
   const [page, setPage] = useState(0);
   const portraits = [
-    { pose: 'beach', src: '/couple/beach.webp', caption: 'Sunset smiles', alt: 'laughing on the beach at sunset' },
-    { pose: 'rain', src: '/couple/rain.webp', caption: 'One umbrella', alt: 'sharing an umbrella in the rain' },
-    { pose: 'picnic', src: '/couple/picnic.webp', caption: 'Among the hills', alt: 'enjoying a picnic in the tea hills' },
+    { pose: 'seaside', src: '/1.webp', caption: 'Seaside laughter', alt: 'laughing together under a white pergola by the sea' },
+    { pose: 'walk', src: '/b.webp', caption: 'Side by side', alt: 'smiling at each other on a forest path' },
+    { pose: 'veil', src: '/c.webp', caption: 'Beneath the veil', alt: 'sharing a quiet moment beneath a red veil' },
   ];
   const turn = (step: number) => setPage(p => (p + step + portraits.length) % portraits.length);
   return (
