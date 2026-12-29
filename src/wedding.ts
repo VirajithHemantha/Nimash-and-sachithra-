@@ -8,7 +8,7 @@ export const wedding = {
   brideParents: 'Mr. & Mrs. Pathberiya',
   venueName: 'Lavenro Garden Hotel',
   venueTown: 'Kosgama',
-  replyBy: '08 January 2027',
+  replyBy: '05 January 2027',
 } as const;
 
 export const coupleNames = `${wedding.groomName} & ${wedding.brideName}`;
